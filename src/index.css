@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --navy: #14265a;
+  --navy-deep: #0b1636;
+  --brand: #2a4fa3;
+  --brand-soft: #eef3ff;
+  --gold: #f0b429;
+  --ok: #15803d;
+  --ok-soft: #ecfdf5;
+  --no: #c2410c;
+  --no-soft: #fff4ed;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --r: 14px;
+}
+
+.dark {
+  --bg: #0b1120;
+  --card: #111827;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #1f2937;
+  --navy: #1e3a8a;
+  --navy-deep: #0f172a;
+  --brand: #60a5fa;
+  --brand-soft: #172554;
+  --ok: #22c55e;
+  --ok-soft: rgba(21, 128, 61, 0.16);
+  --no: #fb923c;
+  --no-soft: rgba(194, 65, 12, 0.16);
+  --warn: #fbbf24;
+  --warn-soft: rgba(180, 83, 9, 0.16);
+}
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+}
+
+.font-display {
+  font-family: 'Readex Pro', 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+}
+
+.font-quran {
+  font-family: 'Amiri', 'Traditional Arabic', 'Geeza Pro', 'Noto Naskh Arabic', serif;
+  line-height: 2.05;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Zayon OMR Dot Grid Motif */
+.omr-hero-bg {
+  background: linear-gradient(135deg, #14265a 0%, #1d3577 58%, #2a4fa3 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.omr-hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1.4px, transparent 1.4px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+/* Calming Break Animation */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.03);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Quran & Hadith framed ornament */
+.sacred-frame {
+  background: linear-gradient(180deg, rgba(240, 180, 41, 0.06), rgba(42, 79, 163, 0.04));
+  border: 1px solid rgba(240, 180, 41, 0.35);
+}
+
+.dark .sacred-frame {
+  background: linear-gradient(180deg, rgba(240, 180, 41, 0.08), rgba(30, 58, 138, 0.15));
+  border-color: rgba(240, 180, 41, 0.3);
+}
+
+/* Print cleanup */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
